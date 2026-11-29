@@ -3098,9 +3098,9 @@ GameObject:
   - component: {fileID: 1591000587}
   - component: {fileID: 1591000586}
   - component: {fileID: 1591000590}
-  - component: {fileID: 1591000589}
   - component: {fileID: 1591000588}
   - component: {fileID: 1591000591}
+  - component: {fileID: 1591000592}
   m_Layer: 0
   m_Name: PlayerDragon
   m_TagString: Player
@@ -3117,7 +3117,7 @@ Transform:
   m_GameObject: {fileID: 1591000583}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -9.69, y: -2.14, z: 9.53}
+  m_LocalPosition: {x: -9.87, y: -2.14, z: 9.53}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3213,44 +3213,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveSpeed: 8
-  jumpForce: 9
---- !u!70 &1591000589
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1591000583}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 1.595}
-  m_Size: {x: 2.340143, y: 3.19}
-  m_Direction: 0
+  jumpForce: 15
+  baseGravity: 4
+  fallGravityMultiplier: 1.65
+  maxFallSpeed: -22
+  wingPropelUpForce: 16
+  wingPropelForwardBoost: 3.5
+  flipDuration: 0.38
+  normalSprite: {fileID: 0}
+  wingDeployedSprite: {fileID: 0}
 --- !u!50 &1591000590
 Rigidbody2D:
   serializedVersion: 5
@@ -3266,7 +3237,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 12
+  m_GravityScale: 3
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -3465,6 +3436,39 @@ PolygonCollider2D:
       - {x: -0.42830747, y: 2.927336}
       - {x: -0.46862245, y: 2.927336}
   m_UseDelaunayMesh: 0
+--- !u!114 &1591000592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591000583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e94ac74b0201c4d46aaaf6c35e336eed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveSpeed: 8
+  startFacingLeft: 0
+  spriteDrawnFacingRight: 0
+  jumpForce: 14.5
+  baseGravity: 2.99
+  fallGravityMultiplier: 1.65
+  maxFallSpeed: -22
+  wingPropelUpForce: 16
+  wingPropelForwardBoost: 3.5
+  flipDuration: 0.38
+  normalSprite: {fileID: 0}
+  wingDeployedSprite: {fileID: 0}
+  rb: {fileID: 0}
+  spriteRenderer: {fileID: 0}
+  moveInput: 0
+  jumpCount: 0
+  isGrounded: 0
+  facingLeft: 1
+  isFlipping: 0
+  leftWingObj: {fileID: 0}
+  rightWingObj: {fileID: 0}
 --- !u!1 &1678448371
 GameObject:
   m_ObjectHideFlags: 0

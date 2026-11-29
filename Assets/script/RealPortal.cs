@@ -9,7 +9,6 @@ public class RealPortal : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            Debug.Log("Real Portal touched! Loading " + nextLevelName);
             SceneManager.LoadScene(nextLevelName);
         }
     }
